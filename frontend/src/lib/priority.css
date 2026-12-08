@@ -1,0 +1,10 @@
+.priority-text[data-priority="critical"] { color: #b42332; }
+.priority-text[data-priority="high"] { color: #ab4d08; }
+.priority-text[data-priority="medium"] { color: #806000; }
+.priority-text[data-priority="low"] { color: #265cab; }
+@media (prefers-color-scheme: dark) {
+	.priority-text[data-priority="critical"] { color: #ff9099; }
+	.priority-text[data-priority="high"] { color: #ffb577; }
+	.priority-text[data-priority="medium"] { color: #f3d16a; }
+	.priority-text[data-priority="low"] { color: #94beff; }
+}

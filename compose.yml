@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    environment:
+      PORT: 3000
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:5173}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      ADMIN_USER: ${ADMIN_USER:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      DATABASE_PATH: /data/users.sqlite
+      TASKS_PATH: /app/backend/tasks
+    volumes:
+      - auth-data:/data
+      - ./backend/tasks:/app/backend/tasks:z
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+volumes:
+  auth-data:
